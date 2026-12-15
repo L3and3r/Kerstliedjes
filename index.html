@@ -161,9 +161,9 @@ if('serviceWorker' in navigator){
     navigator.serviceWorker.addEventListener('message', e=>{
       if(e.data==='cached') $('offline').textContent = '✓ Alle liedjes staan op je telefoon en werken ook offline.';
     });
-    caches.has('kerst-v2').then(async has=>{
+    caches.has('kerst-v3').then(async has=>{
       if(!has) return;
-      const c = await caches.open('kerst-v2');
+      const c = await caches.open('kerst-v3');
       const keys = await c.keys();
       if(keys.filter(k=>k.url.endsWith('.mp3')).length===TRACKS.length)
         $('offline').textContent = '✓ Alle liedjes staan op je telefoon en werken ook offline.';
