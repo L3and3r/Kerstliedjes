@@ -71,15 +71,15 @@
 
 <script>
 const TRACKS = [
-  ["Wij komen tezamen",        "audio/01-wij-komen-tesamen.mp3",        139],
+  ["Wij komen tezamen",        "audio/01-wij-komen-tesamen.mp3",        149],
   ["Maria die zoude",          "audio/02-maria-die-zoude.mp3",          84],
-  ["Wiegelied",                "audio/03-wiegelied.mp3",                102],
-  ["De herdertjes",            "audio/04-de-herdertjes.mp3",            99],
-  ["Gloria",                   "audio/05-gloria.mp3",                   119],
-  ["Er is een kindeke",        "audio/06-er-is-een-kindeke.mp3",        149],
-  ["Daar boven aan de hemel",  "audio/07-daar-boven-aan-de-hemel.mp3",  137],
-  ["Midden in de winternacht", "audio/08-midden-in-de-winternacht.mp3", 88],
-  ["Stille nacht",             "audio/09-stille-nacht.mp3",             89],
+  ["Wiegelied",                "audio/03-wiegelied.mp3",                139],
+  ["De herdertjes",            "audio/04-de-herdertjes.mp3",            102],
+  ["Gloria",                   "audio/05-gloria.mp3",                   99],
+  ["Er is een kindeke",        "audio/06-er-is-een-kindeke.mp3",        88],
+  ["Daar boven aan de hemel",  "audio/07-daar-boven-aan-de-hemel.mp3",  89],
+  ["Midden in de winternacht", "audio/08-midden-in-de-winternacht.mp3", 119],
+  ["Stille nacht",             "audio/09-stille-nacht.mp3",             137],
   ["Klokken",                  "audio/10-klokken.mp3",                  119],
 ];
 const $ = id => document.getElementById(id);
@@ -161,9 +161,9 @@ if('serviceWorker' in navigator){
     navigator.serviceWorker.addEventListener('message', e=>{
       if(e.data==='cached') $('offline').textContent = '✓ Alle liedjes staan op je telefoon en werken ook offline.';
     });
-    caches.has('kerst-v1').then(async has=>{
+    caches.has('kerst-v2').then(async has=>{
       if(!has) return;
-      const c = await caches.open('kerst-v1');
+      const c = await caches.open('kerst-v2');
       const keys = await c.keys();
       if(keys.filter(k=>k.url.endsWith('.mp3')).length===TRACKS.length)
         $('offline').textContent = '✓ Alle liedjes staan op je telefoon en werken ook offline.';
