@@ -32,7 +32,10 @@
   li.active .num{color:var(--accent);font-weight:700}
   .name{flex:1;min-width:0}
   .len{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
-  .lyr{flex-basis:100%;white-space:pre-line;font-size:17px;line-height:1.55;padding:6px 0 4px 0;cursor:auto}
+  .lyr{flex-basis:100%;font-size:17px;line-height:1.5;padding:6px 0 4px 0;cursor:auto}
+  .verse{margin-bottom:16px} .verse:last-child{margin-bottom:0}
+  .ln{padding-left:1.1em;text-indent:-1.1em}
+  .who{display:inline-block;text-indent:0;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin-right:6px;vertical-align:1px}
   .offline{font-size:12px;color:var(--muted);text-align:center;margin-top:18px}
   .player{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px 16px calc(14px + env(safe-area-inset-bottom))}
   .pin{max-width:560px;margin:0 auto}
@@ -73,113 +76,188 @@
 <script>
 const TRACKS = [
   ["Wij komen tezamen",        "audio/01-wij-komen-tesamen.mp3",        149],
-  ["Maria die zoude",          "audio/02-maria-die-zoude.mp3",          84],
-  ["Wiegelied",                "audio/03-wiegelied.mp3",                139],
-  ["De herdertjes",            "audio/04-de-herdertjes.mp3",            102],
+  ["Maria die zoude naar Bethlehem gaan", "audio/02-maria-die-zoude.mp3",          84],
+  ["Wiegenlied", "audio/03-wiegelied.mp3",                139],
+  ["De herdertjes lagen bij nachte", "audio/04-de-herdertjes.mp3",            102],
   ["Gloria",                   "audio/05-gloria.mp3",                   99],
-  ["Er is een kindeke",        "audio/06-er-is-een-kindeke.mp3",        88],
+  ["Er is een kindeke geboren op aard", "audio/06-er-is-een-kindeke.mp3",        88],
   ["Daar boven aan de hemel",  "audio/07-daar-boven-aan-de-hemel.mp3",  89],
   ["Midden in de winternacht", "audio/08-midden-in-de-winternacht.mp3", 119],
-  ["Stille nacht",             "audio/09-stille-nacht.mp3",             137],
-  ["Klokken",                  "audio/10-klokken.mp3",                  119],
+  ["Stille nacht, heilige nacht", "audio/09-stille-nacht.mp3",             137],
+  ["Klokken klinken in de nacht", "audio/10-klokken.mp3",                  119],
 ];
+// Teksten uit het boekje. *...* = schuin (refrein / allen); "Solo:", "Allen:", "Koor:" = wie zingt.
 const LYRICS = {
-0: `Wij komen tezamen onder 't sterreblinken,
-een lied moet weerklinken voor Bethlehem.
-Christus geboren, zingen d'eng'lenkoren.
-Venite adoremus, venite adoremus,
-venite adoremus Dominum.
+0: `Wij komen tezamen onder 't sterrenblinken,
+een lied moet weerklinken voor Betlehem:
+Christus geboren zingen d'eng'lenkoren:
+*Venite adoremus, Dominum.*
 
-Drie wijzen met wierook kwamen van zo verre,
-zij volgden zijn sterre naar Bethlehem.
-Herders en wijzen komen Hem aanbidden.
-Venite adoremus, venite adoremus,
-venite adoremus Dominum.
+Drie wijzen met wierook kwamen er van verre,
+zij volgden zijn sterre naar Betlehem.
+Herders en wijzen komen Jesus prijzen.
+*Venite adoremus, Dominum.*
 
-Ook wij uitverkoren mogen U begroeten,
-en kussen uw voeten, Emmanuel.
+Ook wij uitverkoren mogen U begroeten
+en kussen uw voeten, Emmanuël.
 Wij willen geven hart en geest en leven.
-Venite adoremus, venite adoremus,
-venite adoremus Dominum.`,
-1: `Maria die zoude naar Bethlehem gaan,
-Kerstavond voor de noene.
-Sint Jozef zoude met haar gaan,
-om haar gezelschap te doene.
+*Venite adoremus, Dominum.*`,
+1: `Maria, die zoude naar Bethlehem gaan,
+Kerstavond voor de noene;
+Sint Joseph zoude al met haar gaan
+om haar gezelschap te hoeden.
 
-Maria die zei: ik ben er zo moe,
-laat ons een weinig rusten.
-Laat ons een weinig verder gaan,
-aan een huizeke zullen wij rusten.
+Maria die zeide: “Ik ben er zo moe,
+laat ons een weinig rusten.”
+“Laat ons een weinig verder gaan,
+aan een huizeken zullen wij rusten”.
 
 Zij waren een weinig verder gegaan,
-tot aan een boeren schure.
-Het is daar waar Heer Jezus geboren was,
-en daar sloten noch vensters noch deuren.`,
-3: `De herdertjes lagen bij nachte,
-zij lagen bij nacht in het veld,
-zij hielden vol trouwe de wachte,
-zij hadden hun schaapjes geteld.
-Daar hoorden zij d'engelen zingen,
-hun liederen vloeiend en klaar.
-De herders naar Bethlehem gingen,
-'t liep tegen het nieuwe jaar.
+tot aan een boereschure;
+’t is daar waar Heer Jezus geboren was;
+daar sloten noch vensters noch deuren!`,
+2: `Wiegen wij het kindje klein
+Hij zal onze koning zijn.
+Licht zal Hij op aarde zijn
+Emmanuel: God woont nu bij de mensen.
+Eia, eia, Hij moet onze koning zijn.
+Licht zal Hij op aarde zijn, Gloria Alleluia.
 
-Toen zij er te Bethlehem kwamen,
-daar schoten drie stralen dooreen,
-een straal van omhoog zij vernamen,
-een straal uit het kribje beneên.
-Toen vlamd' er een straal uit hun ogen,
-en viel op het Kindeke teer.
+Herders komen naar de stal
+en vertellen overal
+dat Hij vrede brengen zal
+Emmanuel: God woont nu bij de mensen.
+Eia, eia, Hij moet onze koning zijn.
+Licht zal Hij op aarde zijn, Gloria Alleluia.
+
+Speel de allermooiste wijs
+zing dan Kyrie eleis
+’t kindje brengt het paradijs:
+Emmanuel: God woont nu bij de mensen.
+Eia, eia, Hij moet onze koning zijn.
+Licht zal Hij op aarde zijn, Gloria Alleluia.`,
+3: `De herdertjes lagen bij nachte,
+zij lagen bij nacht in het veld.
+Zij hielden vol trouwe de wachte,
+zij hadden hun schaapjes geteld.
+Daar hoorden zij d’ engelen zingen
+hun liederen vloeiend en klaar:
+De herders naar Betlehem gingen:
+’t Liep tegen het nieuwe jaar.
+
+Toen zij er te Betlehem kwamen,
+daar schoten drie stralen dooreen:
+Een straal van omhoog zij vernamen,
+een straal uit het kribje beneên;
+Toen vlamd’ er een straal uit hun ogen
+en viel, op het Kindeke teer;
 Zij stonden tot schreiens bewogen,
 en knielden bij Jezus neer.`,
-4: `Engelkens door 't luchtruim zwevend,
-zongen zo blij, zo wonderzacht,
-van de Heer van dood en leven,
-die ons vreed' op aarde bracht.
-Gloria in excelsis Deo,
-Gloria in excelsis Deo.
+4: `Engeltjes door het luchtruim zweven
+zongen zo blij zo wonderzacht
+van de Heer van dood en leven
+die ons vrede op aarde bracht.
+*Gloria in excelsis Deo. (2x)*
 
-…
-zongen zo blij, zo wonderklaar,
-van 't Kindje rein en teer,
-en de herders …
+Zongen zo blij, zo wonderklare
+van ’t zoete kindje rein en teer
+en de herderkens die er waren
 knielden bij de kribbe neer.
-Gloria in excelsis Deo,
-Gloria in excelsis Deo.`,
-5: `Er is een kindeke geboren op aard,
-er is een kindeke geboren op aard.
-'t Kwam op de aarde voor ons allemaal,
-'t kwam op de aarde voor ons allemaal.
+*Gloria in excelsis Deo. (2x)*`,
+5: `Solo: Er is een kindeke geboren op d’aard.
+Allen: *Er is een kindeke geboren op d’aard.*
+Solo: ’t Kwam op de aarde voor ons allemaal.
+Allen: *’t Kwam op de aarde voor ons allemaal.*
 
-Er is een kindeke geboren in 't strooi,
-er is een kindeke geboren in 't strooi.
-'t Lag in een kribbe gedekt met wat hooi,
-'t lag in een kribbe gedekt met wat hooi.
+Solo: Er is een kindeke geboren op stro.
+Allen: *Er is een kindeke geboren op stro.*
+Solo: ’t Lag in een kribbe gedekt met wat hooi.
+Allen: *’t Lag in een kribbe gedekt met wat hooi.*
 
-'t Kwam op de aarde en 't had er geen huis,
-'t kwam op de aarde en 't had er geen huis.
-'t Kwam op de aarde en 't droeg al zijn kruis,
-'t kwam op de aarde en 't droeg al zijn kruis.`,
-8: `Stille nacht, heilige nacht,
+Solo: Daar zijn alle nachten drie engeltjes bij.
+Allen: *Daar zijn alle nachten drie engeltjes bij.*
+Solo: Zij wiegen ’t kindje en ’t slaapt er zo blij.
+Allen: *Zij wiegen ’t kindje en ’t slaapt er zo blij.*`,
+6: `Solo: Daar boven aan de hemel
+temidden van de nacht.
+Daar staat een ster te stralen.
+Daar is een licht dat lacht.
+Allen: *Gloria Alleluia*
+
+Solo: Een kind zal worden geboren
+temidden van de nacht.
+Dat kind zal vreugde brengen,
+zodat elke mens weer lacht.
+Allen: *Gloria Alleluia.*
+
+Solo: Het kind heeft licht gegeven.
+Het kind heeft licht gebracht.
+Laat alle kaarsen branden
+in deze heili’ge nacht.
+Allen: *Gloria Alleluia.*`,
+7: `Midden in de winternacht
+ging de hemel open,
+die ons heil ter wereld bracht,
+antwoord op ons hopen.
+Elke vogel zingt zijn lied,
+herders waarom zingt gij niet?
+*Laat de cithers slaan, blaast de fluiten aan*
+*laat de bel, laat de trom, laat de bel-trom horen:*
+*Christus is geboren.*
+
+Vrede was er overal:
+wilde dieren kwamen
+bij de schapen in de stal
+en zij speelden samen.
+Elke vogel zingt zijn lied,
+herders waarom speelt gij niet?
+*Laat de cithers slaan, blaast de fluiten aan*
+*laat de bel, laat de trom, laat de bel-trom horen:*
+*Christus is geboren.*
+
+Ondanks winter, sneeuw en ijs
+bloeien alle bomen,
+want het aardse paradijs
+is vannacht gekomen.
+Elke vogel zingt zijn lied,
+herders waarom danst gij niet?
+*Laat de cithers slaan, blaast de fluiten aan*
+*laat de bel, laat de trom, laat de bel-trom horen:*
+*Christus is geboren.*`,
+8: `Koor: Stille nacht, heilige nacht,
 alles slaapt, sluimert zacht.
 Eenzaam waakt het hoogheilige paar,
-lieflijk Kindje met goud in het haar,
-sluimert in hemelse rust,
-sluimert in hemelse rust.
+lief’lijk Kindje met goud in het haar.
+Sluimert in hemelse rust, sluimert in hemelse rust.
+
+Allen: Stille nacht, heilige nacht,
+Zoon van God! liefde lacht
+vriend’lijk om uw god’lijke mond.
+Nu ons slaat de reddende stond,
+Jezus, van uwe geboort, Jezus, van uwe geboort.
 
 Stille nacht, heilige nacht,
-Zoon van God, liefde lacht
-vriendelijk om uwe godd'lijke mond,
-nu ons slaat de reddende stond,
-Jezus, van uw geboort',
-Jezus, van uw geboort'.
-
-Stille nacht, heilige nacht,
-herders zien 't eerst uw pracht.
-Door der eng'len alleluja
+herders zien ’t eerst uw pracht;
+door der eng’len alleluia
 galmt het luide van verre en na:
-Jezus de Redder ligt daar,
-Jezus de Redder ligt daar.`,
+Jezus, de redder ligt daar, Jezus, de redder ligt daar.`,
+9: `Klokken klinken in de nacht,
+laat iedereen het horen,
+in een kleine koude stal,
+daar is Jezus geboren!
+*Gloria …*
+
+Eng’len zingen in de nacht,
+hun lied klinkt al van verre,
+ga op weg naar Bethlehem,
+en volg de grote sterre!
+*Gloria …*
+
+Herders hebben het gehoord,
+zij lopen met hun schapen,
+naar de kleine koude stal,
+waar Jezus ligt te slapen.
+*Gloria …*`,
 };
 const $ = id => document.getElementById(id);
 const audio = $('audio');
@@ -199,7 +277,19 @@ function render(){
     li.querySelector('.name').textContent = name;
     li.onclick = ()=> (i===current ? toggle() : playIndex(i));
     if(i===current && LYRICS[i]){
-      const d = document.createElement('div'); d.className='lyr'; d.textContent = LYRICS[i];
+      const d = document.createElement('div'); d.className='lyr';
+      LYRICS[i].split('\n\n').forEach(verse=>{
+        const v = document.createElement('div'); v.className='verse';
+        verse.split('\n').forEach(line=>{
+          const row = document.createElement('div'); row.className='ln';
+          const m = /^(Solo|Allen|Koor): (.*)$/.exec(line);
+          if(m){ const w = document.createElement('span'); w.className='who'; w.textContent = m[1]; row.appendChild(w); line = m[2]; }
+          const it = /^\*(.*)\*$/.exec(line);
+          const t = document.createElement(it ? 'em' : 'span'); t.textContent = it ? it[1] : line; row.appendChild(t);
+          v.appendChild(row);
+        });
+        d.appendChild(v);
+      });
       d.onclick = e=>e.stopPropagation();
       li.appendChild(d);
     }
@@ -265,9 +355,9 @@ if('serviceWorker' in navigator){
     navigator.serviceWorker.addEventListener('message', e=>{
       if(e.data==='cached') $('offline').textContent = '✓ Alle liedjes staan op je telefoon en werken ook offline.';
     });
-    caches.has('kerst-v4').then(async has=>{
+    caches.has('kerst-v5').then(async has=>{
       if(!has) return;
-      const c = await caches.open('kerst-v4');
+      const c = await caches.open('kerst-v5');
       const keys = await c.keys();
       if(keys.filter(k=>k.url.endsWith('.mp3')).length===TRACKS.length)
         $('offline').textContent = '✓ Alle liedjes staan op je telefoon en werken ook offline.';
